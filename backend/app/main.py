@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.routes.chat import router as chat_router
 from app.routes.sessions import router as sessions_router
+from app.services.database_logger import database_logger
 from app.services.rag_service import rag_service
 
 logging.basicConfig(
@@ -32,6 +33,8 @@ app.include_router(chat_router)
 def startup() -> None:
     logger.info("Starting backend service: %s", settings.app_name)
     logger.debug("RAG data dir: %s | Chroma path: %s", settings.rag_data_dir, settings.chroma_path)
+    database_logger.init_db()
+    logger.info("Action log database ready: %s", settings.sqlite_db_path)
     rag_service.ensure_index()
     logger.info("Backend startup complete")
 

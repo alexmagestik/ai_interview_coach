@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     history_limit: int = 12
     rag_top_k: int = 5
     log_level: str = "DEBUG"
+    sqlite_db_path: str = "data/action_logs.db"
 
     model_config = SettingsConfigDict(
         env_file=".env",
