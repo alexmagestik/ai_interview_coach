@@ -10,6 +10,8 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
+SUPPORTED_KNOWLEDGE_EXTENSIONS = {".csv", ".txt", ".md"}
+
 
 class RAGService:
     def __init__(self) -> None:
@@ -50,6 +52,11 @@ class RAGService:
             if not file_path.is_file():
                 continue
             if file_path.resolve().is_relative_to(chroma_resolved):
+                continue
+            if file_path.name.startswith("."):
+                continue
+            if file_path.suffix.lower() not in SUPPORTED_KNOWLEDGE_EXTENSIONS:
+                logger.debug("Skipping unsupported file for RAG: %s", file_path)
                 continue
             files.append(file_path)
 
