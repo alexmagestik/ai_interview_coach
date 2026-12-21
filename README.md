@@ -7,94 +7,95 @@
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-RAG-orange)](https://www.trychroma.com/)
 [![Status](https://img.shields.io/badge/status-functional%20MVP-brightgreen)]()
 
-**AI-powered interview preparation assistant built with LLM and RAG.**
+**AI-ассистент для подготовки к собеседованиям на базе LLM и RAG.**
 
-A full-stack application that helps candidates analyze job descriptions, generate
-role-specific interview questions, improve answers using the STAR framework, and
-prepare concise self-presentations. The assistant combines an OpenAI chat model
-with retrieval from a local ChromaDB knowledge base, while keeping a short
-in-memory conversation history for each session.
+Full-stack приложение, которое помогает кандидату анализировать вакансии,
+генерировать вопросы под конкретную роль, улучшать ответы по методике STAR и
+готовить короткую самопрезентацию. Ассистент сочетает языковую модель OpenAI с
+поиском по локальной базе знаний в ChromaDB и хранит краткую историю диалога для
+каждой сессии в памяти backend.
 
-> This is a functional full-stack portfolio project / MVP, not a production-ready
-> SaaS. See [Limitations](#limitations) for the current scope.
+> Это функциональный full-stack pet-проект / MVP для портфолио, а не
+> production-ready SaaS. Текущие ограничения описаны в разделе
+> [Ограничения](#ограничения).
 
-![AI Interview Coach interface](docs/screenshots/vacancy-analysis.png)
+![Интерфейс AI Interview Coach](docs/screenshots/vacancy-analysis.png)
 
-## Overview
+## Обзор
 
-Preparing for an interview often means juggling a job description, generic question
-lists, and unstructured notes. AI Interview Coach puts these tasks into one chat
-workspace:
+Подготовка к собеседованию часто превращается в жонглирование описанием
+вакансии, типовыми списками вопросов и неструктурированными заметками.
+AI Interview Coach объединяет эти задачи в одном чат-интерфейсе:
 
-- paste a vacancy and get a structured breakdown of requirements and possible risks;
-- generate technical, behavioral, and motivation questions for a chosen role;
-- turn a rough answer draft into a structured STAR answer;
-- assemble a 60–90 second self-presentation pitch.
+- вставьте вакансию и получите структурированный разбор требований и рисков;
+- сгенерируйте технические, поведенческие и мотивационные вопросы под роль;
+- превратите черновик ответа в структурированный STAR-ответ;
+- соберите самопрезентацию на 60–90 секунд.
 
-The frontend is a Next.js chat interface; the backend is a FastAPI service that
-orchestrates session state, RAG retrieval, prompt construction, OpenAI calls, and
-action logging.
+Frontend — чат-интерфейс на Next.js; backend — сервис на FastAPI, который
+оркестрирует состояние сессий, RAG-поиск, сборку промпта, вызовы OpenAI и
+логирование действий.
 
-## Screenshots / Demo
+## Скриншоты / Демо
 
-The UI is in Russian. The screenshots below show the application running locally
-with real responses from the assistant.
+Интерфейс приложения на русском языке. На скриншотах показана работа
+приложения локально с реальными ответами ассистента.
 
-### Vacancy analysis
+### Анализ вакансии
 
-Structured analysis of a job description: requirements, technical skills, and
-expected interview questions.
+Структурированный разбор вакансии: требования, технические навыки и ожидаемые
+вопросы на интервью.
 
-![Vacancy analysis](docs/screenshots/vacancy-analysis.png)
+![Анализ вакансии](docs/screenshots/vacancy-analysis.png)
 
-### Question generation
+### Генерация вопросов
 
-Role-specific interview questions, including technical questions and behavioral
-questions with STAR hints.
+Вопросы под конкретную роль, включая технические вопросы и поведенческие
+вопросы с подсказками по STAR.
 
-![Question generation](docs/screenshots/question-generation.png)
+![Генерация вопросов](docs/screenshots/question-generation.png)
 
-### STAR answer practice
+### Проработка ответа по STAR
 
-An improved STAR answer (Situation, Task, Action, Result) built from the
-candidate's rough draft.
+Улучшенный STAR-ответ (Ситуация, Задача, Действие, Результат), собранный из
+черновика кандидата.
 
-![STAR practice](docs/screenshots/star-practice.png)
+![Проработка ответа по STAR](docs/screenshots/star-practice.png)
 
-### Self-presentation
+### Самопрезентация
 
-A ready-to-use self-presentation pitch tailored to the target role.
+Готовая самопрезентация под целевую роль.
 
-![Self-presentation](docs/screenshots/self-presentation.png)
+![Самопрезентация](docs/screenshots/self-presentation.png)
 
-## Features
+## Возможности
 
-The assistant supports four modes. The mode is sent with each chat request and
-selects the corresponding instruction block in the system prompt.
+Ассистент поддерживает четыре режима. Режим передаётся с каждым запросом в чат и
+выбирает соответствующий блок инструкций в системном промпте.
 
-| Mode ID | UI label | What it does |
+| ID режима | Название в UI | Что делает |
 |---|---|---|
-| `vacancy_analysis` | Анализ вакансии | Extracts key requirements, skills, risks, and expected questions from a vacancy. |
-| `questions` | Генерация вопросов | Generates technical, behavioral, and motivation questions for a role; behavioral questions include STAR hints. |
-| `answer_practice` | Проработка ответа | Rewrites a candidate's draft into a structured STAR answer and adds improvement recommendations. |
-| `self_presentation` | Самопрезентация | Builds a 60–90 second pitch covering experience, strengths, and value for the role. |
+| `vacancy_analysis` | Анализ вакансии | Выделяет ключевые требования, навыки, риски и ожидаемые вопросы из вакансии. |
+| `questions` | Генерация вопросов | Генерирует технические, поведенческие и мотивационные вопросы под роль; для поведенческих добавляет подсказки по STAR. |
+| `answer_practice` | Проработка ответа | Переписывает черновик кандидата в структурированный STAR-ответ и добавляет рекомендации по улучшению. |
+| `self_presentation` | Самопрезентация | Собирает питч на 60–90 секунд: опыт, сильные стороны и ценность для роли. |
 
-Additional capabilities:
+Дополнительно:
 
-- **Local RAG knowledge base** — semicolon-separated CSV rows and text documents
-  are embedded with OpenAI and stored in a persistent ChromaDB collection.
-- **Role selection** — the frontend offers common roles as suggestions and also
-  allows typing any profession manually.
-- **Session-based chat** — each conversation has a `session_id`; recent messages
-  are kept in backend memory to preserve context.
-- **Action logging** — session creation, chat requests, and session views are
-  written to a local SQLite database.
-- **Swagger UI** — interactive API docs are available at
+- **Локальная RAG-база знаний** — строки CSV с разделителем `;` и текстовые
+  документы векторизуются через OpenAI и хранятся в постоянной коллекции ChromaDB.
+- **Выбор профессии** — frontend предлагает список популярных ролей и разрешает
+  ввести профессию вручную.
+- **Сессии и история** — у каждого диалога есть `session_id`; последние сообщения
+  хранятся в памяти backend, чтобы сохранять контекст беседы.
+- **Журнал действий** — создание сессии, запросы в чат и просмотры сессии
+  записываются в локальную базу SQLite.
+- **Swagger UI** — интерактивная документация API доступна по адресу
   `http://localhost:8000/docs`.
-- **Demo fallback** — the app starts without an API key so the UI and endpoints
-  can be smoke-tested, but LLM answers and semantic retrieval are disabled.
+- **Демо-режим** — приложение запускается и без API-ключа, чтобы проверить UI и
+  эндпоинты, но ответы LLM и семантический поиск при этом отключены.
 
-## Architecture
+## Архитектура
 
 ```mermaid
 flowchart TD
@@ -118,116 +119,118 @@ flowchart TD
     API --> FE
 ```
 
-- **Frontend (Next.js)** — chat UI, mode selector, profession input, checklist panel,
-  and calls to the backend API.
-- **FastAPI backend** — creates sessions, validates requests, retrieves RAG context,
-  builds the prompt, calls the LLM, and stores messages for the session.
-- **Session store** — in-memory dictionary of sessions. It is not persisted to disk,
-  so history is lost when the backend restarts.
-- **RAG service** — embeds the knowledge base, stores it in ChromaDB, and retrieves
-  top-k relevant documents for a query.
-- **Prompt builder** — combines the base system prompt, mode instructions, and
-  retrieved knowledge-base context.
-- **SQLite action log** — records user actions and request metadata; it does not
-  store conversation messages.
-- **OpenAI** — generates embeddings for RAG and chat completions for answers.
+- **Frontend (Next.js)** — чат-интерфейс, выбор режима, поле профессии, панель с
+  чек-листом и обращения к API backend.
+- **Backend (FastAPI)** — создаёт сессии, валидирует запросы, извлекает
+  RAG-контекст, собирает промпт, вызывает LLM и сохраняет сообщения сессии.
+- **Хранилище сессий** — словарь сессий в оперативной памяти. Он не сохраняется
+  на диск, поэтому история теряется при перезапуске backend.
+- **RAG-сервис** — векторизует базу знаний, хранит её в ChromaDB и извлекает
+  top-k релевантных документов по запросу.
+- **Prompt Builder** — объединяет базовый системный промпт, инструкции режима и
+  найденный в базе знаний контекст.
+- **Журнал действий в SQLite** — записывает действия пользователя и метаданные
+  запросов; сообщения диалога в нём не хранятся.
+- **OpenAI** — генерирует embeddings для RAG и ответы чат-модели.
 
-### How the prompt is built
+### Как формируется промпт
 
-For each `POST /api/chat` request:
+Для каждого запроса `POST /api/chat`:
 
-1. A retrieval query is formed from `profession`, `mode`, and the user's `message`.
-2. The RAG service retrieves the top-k relevant documents.
-3. The system prompt is assembled from:
-   1. the base prompt in `backend/app/prompts/system_prompt.txt`;
-   2. the selected mode instruction block from `prompt_builder.py`;
-   3. the retrieved RAG context.
-4. The chat completion request is sent with the messages in this order:
-   1. system prompt (base + mode + RAG context);
-   2. prior conversation history for the session (up to `HISTORY_LIMIT` stored messages);
-   3. the current user message.
-5. The user message and assistant answer are appended to the session, and the
-   session is trimmed to the last `HISTORY_LIMIT` messages (default `12`).
-6. The action and request metadata are written to SQLite.
+1. Формируется поисковый запрос из `profession`, `mode` и `message` пользователя.
+2. RAG-сервис извлекает top-k релевантных документов.
+3. Системный промпт собирается из:
+   1. базового промпта из `backend/app/prompts/system_prompt.txt`;
+   2. блока инструкций выбранного режима из `prompt_builder.py`;
+   3. найденного RAG-контекста.
+4. Запрос к чат-модели отправляется с сообщениями в таком порядке:
+   1. системный промпт (базовый + режим + RAG-контекст);
+   2. предыдущая история диалога сессии (до `HISTORY_LIMIT` сохранённых сообщений);
+   3. текущее сообщение пользователя.
+5. Сообщение пользователя и ответ ассистента добавляются в сессию, после чего
+   история обрезается до последних `HISTORY_LIMIT` сообщений (по умолчанию `12`).
+6. Действие и метаданные запроса записываются в SQLite.
 
-Conversation history and RAG context are separate layers: history keeps the
-dialogue coherent, while RAG provides reference material from the knowledge base.
+История диалога и RAG-контекст — это разные слои: история обеспечивает связность
+беседы, а RAG поставляет справочный материал из базы знаний.
 
-## RAG Pipeline
+## RAG-пайплайн
 
-The assistant uses Retrieval-Augmented Generation to ground responses in a local
-interview knowledge base.
+Ассистент использует Retrieval-Augmented Generation, чтобы опираться в ответах
+на локальную базу знаний по подготовке к интервью.
 
-1. Knowledge files are discovered recursively in `RAG_DATA_DIR` (`backend/data` by default).
-2. CSV files are parsed row by row (`;` delimiter); each row becomes one document
-   formatted as `column: value | column: value ...`.
-3. Text files (`.txt`, `.md`) are loaded as a single document per file.
-4. OpenAI `text-embedding-3-small` generates an embedding for each document.
-5. Documents, metadata, and embeddings are stored in persistent ChromaDB at
-   `CHROMA_PATH` (`backend/data/chroma`).
-6. On startup, the index is built only if the collection is empty.
-7. For each chat query, the backend retrieves the top-k relevant records
-   (`RAG_TOP_K`, default `5`).
-8. Retrieved documents are inserted into the system prompt as context.
+1. Файлы базы знаний рекурсивно находятся в `RAG_DATA_DIR` (по умолчанию
+   `backend/data`).
+2. CSV-файлы разбираются построчно (разделитель `;`); каждая строка становится
+   отдельным документом вида `колонка: значение | колонка: значение ...`.
+3. Текстовые файлы (`.txt`, `.md`) загружаются как один документ на файл.
+4. OpenAI `text-embedding-3-small` генерирует embedding для каждого документа.
+5. Документы, метаданные и embeddings сохраняются в постоянной коллекции
+   ChromaDB по пути `CHROMA_PATH` (`backend/data/chroma`).
+6. При старте индекс создаётся только если коллекция пустая.
+7. Для каждого запроса в чат backend извлекает top-k релевантных записей
+   (`RAG_TOP_K`, по умолчанию `5`).
+8. Найденные документы вставляются в системный промпт как контекст.
 
-Supported file extensions: `.csv`, `.txt`, `.md`. Hidden files, the Chroma
-directory, and unsupported files (for example, `.db` files) are skipped.
+Поддерживаемые расширения: `.csv`, `.txt`, `.md`. Скрытые файлы, каталог Chroma
+и файлы с неподдерживаемыми расширениями (например, `.db`) пропускаются.
 
-### Knowledge Base
+### База знаний
 
-| File | Rows | Contents |
+| Файл | Строк | Содержимое |
 |---|---|---|
-| `backend/data/questions.csv` | 18 | Interview questions by role/topic. |
-| `backend/data/star_examples.csv` | 14 | STAR answer examples. |
-| `backend/data/checklists.csv` | 16 | Interview preparation checklists. |
+| `backend/data/questions.csv` | 18 | Вопросы для собеседований по ролям и темам. |
+| `backend/data/star_examples.csv` | 14 | Примеры STAR-ответов. |
+| `backend/data/checklists.csv` | 16 | Чек-листы подготовки к интервью. |
 
-No advanced chunking, reranking, hybrid search, or metadata filtering is
-implemented. CSV rows are indexed individually; a text file is indexed as one
-document and is not split.
+Продвинутый chunking, reranking, гибридный поиск и фильтрация по метаданным не
+реализованы. Строки CSV индексируются по отдельности; текстовый файл
+индексируется как один документ и не разбивается на части.
 
-### Updating the index
+### Обновление индекса
 
-The collection is **not** re-indexed automatically when knowledge files change.
-To rebuild it:
+Коллекция **не** переиндексируется автоматически при изменении файлов базы
+знаний. Чтобы пересобрать её:
 
-1. Stop the backend.
-2. Delete the local Chroma store (`backend/data/chroma`), or point `CHROMA_PATH`
-   to a new empty directory.
-3. Restart the backend — `ensure_index()` will build the collection again.
+1. Остановите backend.
+2. Удалите локальное хранилище Chroma (`backend/data/chroma`) или укажите в
+   `CHROMA_PATH` новый пустой каталог.
+3. Запустите backend снова — `ensure_index()` создаст коллекцию заново.
 
-If you first ran the project in demo mode (without `OPENAI_API_KEY`), delete
-`backend/data/chroma` before running with a real key. Demo embeddings are
-length-based placeholders and are not compatible with real embedding vectors.
+Если вы сначала запускали проект в демо-режиме (без `OPENAI_API_KEY`), удалите
+`backend/data/chroma` перед запуском с реальным ключом. Демо-embeddings — это
+заглушки на основе длины текста, они несовместимы с настоящими векторами
+embedding-модели.
 
-## Tech Stack
+## Стек
 
-| Layer | Technology | Purpose |
+| Слой | Технологии | Назначение |
 |---|---|---|
-| Backend API | Python, FastAPI, Uvicorn | REST API, request validation, app lifecycle |
-| Backend config | pydantic-settings, python-dotenv | Loading settings from `.env` |
-| LLM | OpenAI `gpt-4o-mini` | Chat responses and mode-specific guidance |
-| Embeddings | OpenAI `text-embedding-3-small` | Vector representations for RAG |
-| Vector store | ChromaDB (`PersistentClient`) | Local persistent vector storage and retrieval |
-| Knowledge processing | pandas | Reading CSV knowledge files |
-| Action logging | SQLite (`sqlite3`) | Local log of user actions |
-| Frontend | Next.js 14 (App Router), React 18, TypeScript | Chat interface and API integration |
+| Backend API | Python, FastAPI, Uvicorn | REST API, валидация запросов, жизненный цикл приложения |
+| Конфигурация backend | pydantic-settings, python-dotenv | Загрузка настроек из `.env` |
+| LLM | OpenAI `gpt-4o-mini` | Ответы чата и рекомендации по режимам |
+| Embeddings | OpenAI `text-embedding-3-small` | Векторные представления для RAG |
+| Векторное хранилище | ChromaDB (`PersistentClient`) | Локальное постоянное хранение и поиск векторов |
+| Обработка базы знаний | pandas | Чтение CSV-файлов базы знаний |
+| Журнал действий | SQLite (`sqlite3`) | Локальный журнал действий пользователя |
+| Frontend | Next.js 14 (App Router), React 18, TypeScript | Чат-интерфейс и интеграция с API |
 
 ## API
 
-Base URL: `http://localhost:8000`
+Базовый URL: `http://localhost:8000`
 
-| Method | Endpoint | Description |
+| Метод | Эндпоинт | Назначение |
 |---|---|---|
-| `GET` | `/health` | Backend health check. |
-| `POST` | `/api/sessions` | Create a new chat session for a mode. |
-| `GET` | `/api/sessions/{session_id}` | Retrieve session metadata and message history. |
-| `POST` | `/api/chat` | Send a message to the assistant and receive an answer. |
+| `GET` | `/health` | Проверка состояния backend. |
+| `POST` | `/api/sessions` | Создание новой сессии для режима. |
+| `GET` | `/api/sessions/{session_id}` | Получение метаданных и истории сообщений сессии. |
+| `POST` | `/api/chat` | Отправка сообщения ассистенту и получение ответа. |
 
-Interactive API documentation: `http://localhost:8000/docs`
+Интерактивная документация API: `http://localhost:8000/docs`
 
-### Examples
+### Примеры
 
-Create a session:
+Создание сессии:
 
 ```bash
 curl -X POST http://localhost:8000/api/sessions \
@@ -235,7 +238,7 @@ curl -X POST http://localhost:8000/api/sessions \
   -d '{"mode": "vacancy_analysis"}'
 ```
 
-Response:
+Ответ:
 
 ```json
 {
@@ -244,7 +247,7 @@ Response:
 }
 ```
 
-Send a chat message (`profession` is optional):
+Отправка сообщения в чат (`profession` необязателен):
 
 ```bash
 curl -X POST http://localhost:8000/api/chat \
@@ -253,11 +256,11 @@ curl -X POST http://localhost:8000/api/chat \
     "session_id": "<SESSION_ID>",
     "mode": "vacancy_analysis",
     "profession": "Backend Python",
-    "message": "Analyze this job description: ..."
+    "message": "Проанализируй описание вакансии: ..."
   }'
 ```
 
-Response:
+Ответ:
 
 ```json
 {
@@ -268,14 +271,14 @@ Response:
 }
 ```
 
-`retrieved_context` contains the documents returned by the RAG service, which is
-useful for inspecting retrieval results. Retrieve session history:
+`retrieved_context` содержит документы, которые вернул RAG-сервис — это удобно
+для проверки качества поиска. Получение истории сессии:
 
 ```bash
 curl http://localhost:8000/api/sessions/<SESSION_ID>
 ```
 
-Response:
+Ответ:
 
 ```json
 {
@@ -291,40 +294,40 @@ Response:
 }
 ```
 
-## Project Structure
+## Структура проекта
 
 ```text
 ai_interview_coach/
 ├── backend/
 │   ├── app/
-│   │   ├── main.py                 # FastAPI app, CORS, startup, /health
-│   │   ├── config.py               # Environment-based settings
-│   │   ├── database.py             # In-memory SessionStore
-│   │   ├── models.py               # Session and Message dataclasses
-│   │   ├── schemas.py              # Pydantic request/response models
+│   │   ├── main.py                 # FastAPI-приложение, CORS, startup, /health
+│   │   ├── config.py               # Настройки из переменных окружения
+│   │   ├── database.py             # SessionStore в памяти
+│   │   ├── models.py               # Датаклассы Session и Message
+│   │   ├── schemas.py              # Pydantic-модели запросов и ответов
 │   │   ├── routes/
 │   │   │   ├── chat.py             # POST /api/chat
 │   │   │   └── sessions.py         # POST/GET /api/sessions
 │   │   ├── services/
-│   │   │   ├── database_logger.py  # SQLite action logger
-│   │   │   ├── llm_service.py      # OpenAI chat completion wrapper
-│   │   │   ├── prompt_builder.py   # Mode instructions + system prompt builder
-│   │   │   └── rag_service.py      # ChromaDB indexing and retrieval
+│   │   │   ├── database_logger.py  # Логгер действий в SQLite
+│   │   │   ├── llm_service.py      # Обёртка над OpenAI chat completion
+│   │   │   ├── prompt_builder.py   # Инструкции режимов и сборка системного промпта
+│   │   │   └── rag_service.py      # Индексация и поиск в ChromaDB
 │   │   └── prompts/
-│   │       └── system_prompt.txt   # Base assistant instructions
+│   │       └── system_prompt.txt   # Базовые инструкции ассистента
 │   ├── data/
 │   │   ├── checklists.csv
 │   │   ├── questions.csv
 │   │   ├── star_examples.csv
-│   │   ├── chroma/                 # Generated vector store (git-ignored)
-│   │   └── action_logs.db          # Generated SQLite log (git-ignored)
+│   │   ├── chroma/                 # Сгенерированное векторное хранилище (git-ignored)
+│   │   └── action_logs.db          # Сгенерированная БД SQLite (git-ignored)
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
 │   ├── app/
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   └── page.tsx                # Chat UI and API calls
+│   │   └── page.tsx                # Чат-интерфейс и запросы к API
 │   ├── package.json
 │   ├── package-lock.json
 │   └── tsconfig.json
@@ -338,17 +341,17 @@ ai_interview_coach/
 └── README.md
 ```
 
-## Getting Started
+## Запуск
 
-### Prerequisites
+### Требования
 
-- Python 3.11+ (tested with Python 3.12)
-- Node.js 18.17+ (recommended: Node.js 20 LTS) and npm
-- Optional: an OpenAI API key. Without it, the app runs in demo fallback mode.
+- Python 3.11+ (проверено на Python 3.12)
+- Node.js 18.17+ (рекомендуется Node.js 20 LTS) и npm
+- Опционально: API-ключ OpenAI. Без него приложение работает в демо-режиме.
 
 ### 1. Backend
 
-Run these commands from the project root:
+Выполните команды из корня проекта:
 
 ```bash
 cd backend
@@ -358,24 +361,25 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Edit `backend/.env` and set `OPENAI_API_KEY` if you want real LLM answers and
-semantic RAG retrieval. Then start the server:
+Отредактируйте `backend/.env` и укажите `OPENAI_API_KEY`, если нужны реальные
+ответы LLM и семантический RAG-поиск. Затем запустите сервер:
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-On macOS/Linux, make sure the virtual environment is activated before running
-`uvicorn` (or use `.venv/bin/uvicorn`). The backend is available at
-`http://localhost:8000`, and Swagger UI at `http://localhost:8000/docs`.
+На macOS/Linux убедитесь, что виртуальное окружение активировано перед запуском
+`uvicorn` (или используйте `.venv/bin/uvicorn`). Backend доступен по адресу
+`http://localhost:8000`, Swagger UI — по адресу `http://localhost:8000/docs`.
 
-On startup, the backend initializes the SQLite log database and builds the RAG
-index if the Chroma collection is empty. If `OPENAI_API_KEY` is missing, the
-app still starts in demo mode; see [Limitations](#limitations) for details.
+При старте backend инициализирует базу журнала действий SQLite и строит
+RAG-индекс, если коллекция Chroma пустая. Если `OPENAI_API_KEY` отсутствует,
+приложение всё равно стартует в демо-режиме; подробности — в разделе
+[Ограничения](#ограничения).
 
 ### 2. Frontend
 
-In a separate terminal:
+В отдельном терминале:
 
 ```bash
 cd frontend
@@ -383,103 +387,105 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Откройте `http://localhost:3000`.
 
-The frontend calls `http://localhost:8000` by default. To use another backend
-URL, create `frontend/.env.local`:
+По умолчанию frontend обращается к `http://localhost:8000`. Чтобы указать другой
+адрес backend, создайте `frontend/.env.local`:
 
 ```bash
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
 
-### Configuration
+### Конфигурация
 
-Backend settings are read from `backend/.env`:
+Настройки backend читаются из `backend/.env`:
 
-| Variable | Default | Purpose |
+| Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `OPENAI_API_KEY` | empty | Enables OpenAI chat and embedding calls. Use `backend/.env`, never commit it. |
-| `OPENAI_CHAT_MODEL` | `gpt-4o-mini` | Chat model used for answers. |
-| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model used for RAG. |
-| `RAG_DATA_DIR` | `data` | Directory scanned for knowledge files (relative to `backend/`). |
-| `RAG_TOP_K` | `5` | Number of retrieved documents per query. |
-| `RAG_COLLECTION_NAME` | `interview_knowledge` | ChromaDB collection name. |
-| `CHROMA_PATH` | `data/chroma` | Persistent ChromaDB directory. |
-| `HISTORY_LIMIT` | `12` | Maximum number of stored messages per session. |
-| `SQLITE_DB_PATH` | `data/action_logs.db` | SQLite file for the action log. |
-| `LOG_LEVEL` | `DEBUG` | Backend logging level (`DEBUG`, `INFO`, etc.). |
+| `OPENAI_API_KEY` | пусто | Включает вызовы OpenAI для чата и embeddings. Храните ключ в `backend/.env`, не коммитьте его. |
+| `OPENAI_CHAT_MODEL` | `gpt-4o-mini` | Модель для генерации ответов. |
+| `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` | Модель embeddings для RAG. |
+| `RAG_DATA_DIR` | `data` | Каталог с файлами базы знаний (относительно `backend/`). |
+| `RAG_TOP_K` | `5` | Количество документов, извлекаемых на один запрос. |
+| `RAG_COLLECTION_NAME` | `interview_knowledge` | Имя коллекции в ChromaDB. |
+| `CHROMA_PATH` | `data/chroma` | Каталог постоянного хранилища ChromaDB. |
+| `HISTORY_LIMIT` | `12` | Максимальное число хранимых сообщений в сессии. |
+| `SQLITE_DB_PATH` | `data/action_logs.db` | Файл SQLite для журнала действий. |
+| `LOG_LEVEL` | `DEBUG` | Уровень логирования backend (`DEBUG`, `INFO` и т.д.). |
 
-## Customization
+## Кастомизация
 
-### Adding a new profession or role
+### Добавление новой профессии или роли
 
-1. Add rows to `backend/data/questions.csv` for the new role.
-2. Add relevant STAR examples to `backend/data/star_examples.csv`.
-3. Optionally add checklists to `backend/data/checklists.csv`.
-4. Adjust mode instructions in `backend/app/services/prompt_builder.py` if needed.
-5. Update the base assistant role, style, and constraints in
+1. Добавьте строки в `backend/data/questions.csv` для новой роли.
+2. Добавьте подходящие STAR-примеры в `backend/data/star_examples.csv`.
+3. При необходимости добавьте чек-листы в `backend/data/checklists.csv`.
+4. При необходимости скорректируйте инструкции режимов в
+   `backend/app/services/prompt_builder.py`.
+5. Обновите роль, стиль и ограничения ассистента в
    `backend/app/prompts/system_prompt.txt`.
-6. Optionally add the role to `PROFESSION_OPTIONS` in `frontend/app/page.tsx`
-   (the input also accepts arbitrary roles).
-7. Rebuild the RAG index: stop the backend, delete `backend/data/chroma`, and
-   restart it.
+6. При желании добавьте роль в `PROFESSION_OPTIONS` в
+   `frontend/app/page.tsx` (поле также принимает произвольные роли).
+7. Пересоберите RAG-индекс: остановите backend, удалите `backend/data/chroma` и
+   запустите его снова.
 
-### Adding knowledge files
+### Добавление файлов базы знаний
 
-Place `.csv`, `.txt`, or `.md` files in `backend/data` (or a directory configured
-via `RAG_DATA_DIR`). CSV files must be semicolon-separated (`;`) because the RAG
-service uses `pandas.read_csv(..., sep=";")`. Each row becomes one indexed
-document; text files are indexed as a single document, so very large text files
-can exceed the embedding model's input limit.
+Поместите файлы `.csv`, `.txt` или `.md` в `backend/data` (или в каталог,
+указанный в `RAG_DATA_DIR`). CSV-файлы должны использовать разделитель `;`,
+потому что RAG-сервис читает их через `pandas.read_csv(..., sep=";")`. Каждая
+строка становится отдельным документом; текстовые файлы индексируются целиком,
+поэтому слишком большие текстовые файлы могут превысить лимит входных токенов
+embedding-модели.
 
-Do not store secrets, API keys, or personal candidate data in the knowledge
-directory. Generated artifacts (`data/chroma/`, `data/*.db`) and `.env` are
-git-ignored.
+Не храните в каталоге базы знаний секреты, API-ключи и персональные данные
+кандидатов. Сгенерированные артефакты (`data/chroma/`, `data/*.db`) и `.env`
+исключены из Git через `.gitignore`.
 
-## Quality Checks
+## Проверка качества
 
-Automated tests are not included yet. The following manual checks can be used to
-verify the core flow locally:
+Автоматические тесты пока не включены. Для локальной проверки основного
+сценария можно использовать такой чек-лист:
 
-- [ ] Backend starts and `GET /health` returns `{"status": "ok", ...}`.
-- [ ] `POST /api/sessions` creates a session and returns a `session_id`.
-- [ ] `POST /api/chat` returns `answer` and `retrieved_context`.
-- [ ] `GET /api/sessions/{session_id}` returns the stored message history.
-- [ ] All four modes return mode-appropriate answers in the UI.
-- [ ] Changing knowledge files and rebuilding `data/chroma` updates retrieval.
-- [ ] Starting without `OPENAI_API_KEY` shows the demo-mode response.
-- [ ] `.env`, `backend/data/chroma/`, and `backend/data/*.db` are not tracked by Git.
+- [ ] Backend запускается, а `GET /health` возвращает `{"status": "ok", ...}`.
+- [ ] `POST /api/sessions` создаёт сессию и возвращает `session_id`.
+- [ ] `POST /api/chat` возвращает `answer` и `retrieved_context`.
+- [ ] `GET /api/sessions/{session_id}` возвращает сохранённую историю сообщений.
+- [ ] Все четыре режима дают ответы, соответствующие режиму, в UI.
+- [ ] Изменение файлов базы знаний и пересборка `data/chroma` меняют результаты поиска.
+- [ ] Запуск без `OPENAI_API_KEY` показывает ответ демо-режима.
+- [ ] `.env`, `backend/data/chroma/` и `backend/data/*.db` не отслеживаются Git.
 
-## Limitations
+## Ограничения
 
-- **In-memory sessions:** conversation history is stored in backend memory and is
-  lost on restart. SQLite stores action logs, not chat messages.
-- **No authentication:** there are no user accounts or access control; anyone who
-  can reach the API can create sessions and send messages.
-- **No automatic re-indexing:** the RAG collection is built only when empty.
-  Knowledge file changes require deleting/rebuilding the Chroma store.
-- **No text chunking:** each CSV row or text file is one embedding input; large
-  documents can exceed the embedding model's input token limit.
-- **Demo fallback is not semantic search:** without `OPENAI_API_KEY`, embeddings
-  are placeholder vectors based on text length and the chat endpoint returns a
-  fixed demo message instead of an LLM answer. This mode is only for UI/API
-  smoke testing.
-- **Development CORS configuration:** `backend/app/main.py` currently allows all
-  origins with credentials enabled. Restrict `allow_origins` before deploying
-  publicly.
-- **Data and answers:** sample knowledge files are test data. The assistant can
-  make mistakes and does not guarantee interview success; responses should be
-  adapted to the candidate's real experience, and real data should be anonymized.
-- **Automated tests/CI:** not implemented yet.
+- **Сессии в памяти:** история диалога хранится в оперативной памяти backend и
+  теряется при перезапуске. SQLite хранит журнал действий, а не сообщения чата.
+- **Нет авторизации:** нет пользовательских аккаунтов и контроля доступа; любой,
+  кто может обратиться к API, может создавать сессии и отправлять сообщения.
+- **Нет автоматической переиндексации:** RAG-коллекция строится только если она
+  пустая. Изменения файлов базы знаний требуют удаления/пересборки хранилища
+  Chroma.
+- **Нет chunking:** каждая строка CSV или текстовый файл целиком подаются на
+  вход embedding-модели; большие документы могут превысить лимит токенов.
+- **Демо-режим — не семантический поиск:** без `OPENAI_API_KEY` embeddings —
+  это заглушки на основе длины текста, а `/api/chat` возвращает фиксированное
+  демо-сообщение вместо ответа LLM. Этот режим подходит только для проверки
+  UI/API.
+- **CORS для разработки:** сейчас `backend/app/main.py` разрешает все origins с
+  включёнными credentials. Перед публичным деплоем ограничьте `allow_origins`.
+- **Данные и ответы:** примеры в базе знаний — тестовые. Ассистент может
+  ошибаться и не гарантирует трудоустройство; ответы нужно адаптировать под
+  реальный опыт кандидата, а реальные данные — анонимизировать.
+- **Автотесты и CI:** пока не реализованы.
 
-## Future Improvements
+## Планы развития
 
-- Persistent session storage instead of in-memory session management.
-- Authentication and user-specific conversation history.
-- Incremental RAG indexing and knowledge base updates.
-- Document chunking for large knowledge sources.
-- Improved retrieval quality and relevance evaluation.
-- Automated backend and frontend tests, plus CI.
-- More detailed observability and error handling.
-- Conversation export and Markdown rendering in the frontend.
-- Docker-based local deployment.
+- Постоянное хранение сессий вместо хранения в памяти.
+- Аутентификация и индивидуальная история диалогов пользователя.
+- Инкрементальная индексация RAG и обновление базы знаний.
+- Chunking больших документов для базы знаний.
+- Повышение качества поиска и оценка релевантности.
+- Автоматические тесты backend и frontend, а также CI.
+- Более подробная наблюдаемость и обработка ошибок.
+- Экспорт диалога и рендеринг Markdown во frontend.
+- Локальный деплой через Docker.
